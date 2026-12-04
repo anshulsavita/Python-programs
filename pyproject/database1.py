@@ -25,3 +25,23 @@ def getById(query):
     smt.execute(query)
     records=smt.fetchone()
     return(records)
+
+def editRecord(query):
+    try:
+        db,smt=DB_Connect()
+        smt.execute(query)
+        db.commit()
+        db.close()
+        return({'status':True,'msg':'Record Edited Successfully'})
+    except Exception as e:
+        return({'status':False,'msg':e})
+
+def deleteRecord(query):
+    try:
+        db,smt=DB_Connect()
+        smt.execute(query)
+        db.commit()
+        db.close()
+        return({'status':True,'msg':'Record Deleted Successfully'})
+    except Exception as e:
+        return({'status':False,'msg':e})
