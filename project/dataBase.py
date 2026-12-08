@@ -16,6 +16,38 @@ def saveRecord(query):
         smt.execute(query)
         db.commit()
         db.close()
-        return({'status':True,'msg':'Record Submitted'})
+        return({'status':True,'msg':'🍽️Record Submitted'})
+    except Exception as e:
+        return({'status':False,'msg':e})
+
+def getById(query):
+    db,smt=DB_connect()
+    smt.execute(query)
+    records=smt.fetchone()
+    return(records)
+
+def getId(query):
+    db,smt=DB_connect()
+    smt.execute(query)
+    records=smt.fetchone()
+    return(records)
+
+def editRecord(query):
+    try:
+        db,smt=DB_connect()
+        smt.execute(query)
+        db.commit()
+        db.close()
+        return({'status':True,'msg':'✏️Record Edited Successfully'})
+    except Exception as e:
+        return({'status':False,'msg':e})
+
+def deleteRecord(query):
+    try:
+        db,smt=DB_connect()
+        smt.execute(query)
+        db.commit()
+        db.close()
+        return({'status':True,'msg':'🗑️Record Deleted Successfully'})
     except Exception as e:
         return({'status':False,'msg':e})
